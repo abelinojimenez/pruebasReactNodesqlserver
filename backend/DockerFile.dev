@@ -1,0 +1,23 @@
+# Obteniendo la imagen del nodo minimizado en apline linux
+DESDE el nodo:slim
+
+# Declarando env
+Producción ENV NODE_ENV
+
+# Configuración del directorio de trabajo
+WORKDIR /express-docker
+
+# Copiando todos los archivos de nuestro proyecto
+COPIAR . .
+
+#Instalación de dependencias
+EJECUTAR npm install
+
+#Instalación global de pm2
+EJECUTAR npm install pm2 -g
+
+# Iniciando nuestra aplicación
+CMD pm2 iniciar proceso.yml && tail -f /dev/null
+
+# Exponiendo el puerto del servidor
+EXPONER 5000
